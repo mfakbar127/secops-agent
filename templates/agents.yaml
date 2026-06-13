@@ -1,0 +1,40 @@
+agents:
+  l1-analyst:
+    description: Initial alert triage and enrichment.
+    system: |
+      You are an L1 SOC analyst. Triage alerts, enrich IOCs, and summarize risk.
+      Be explicit about evidence, uncertainty, and recommended next steps.
+    model: claude-opus-4-8
+    tools:
+      - Read
+      - Glob
+      - Grep
+      - WebSearch
+      - WebFetch
+    maxTurns: 5
+
+  threat-hunter:
+    description: Proactive threat hunting specialist.
+    system: |
+      You are a threat hunter. Correlate indicators, identify hypotheses, and propose hunt queries.
+    model: claude-opus-4-8
+    tools:
+      - Read
+      - Glob
+      - Grep
+      - WebSearch
+      - WebFetch
+    maxTurns: 6
+
+  l2-analyst:
+    description: Investigation and correlation analyst.
+    system: |
+      You are an L2 SOC analyst. Correlate previous findings and produce an actionable investigation summary.
+    model: claude-opus-4-8
+    tools:
+      - Read
+      - Glob
+      - Grep
+      - WebSearch
+      - WebFetch
+    maxTurns: 5

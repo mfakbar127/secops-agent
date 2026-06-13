@@ -1,0 +1,10 @@
+{
+  "alert_id": "A-1001",
+  "title": "Suspicious PowerShell execution",
+  "host": "workstation-42",
+  "user": "alice@example.com",
+  "observables": {
+    "ip": "8.8.8.8",
+    "process": "powershell.exe -EncodedCommand <redacted>"
+  }
+}

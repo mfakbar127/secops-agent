@@ -1,0 +1,44 @@
+{
+  "name": "secops-agent",
+  "version": "0.1.0",
+  "description": "Configuration-first NPX CLI for running SecOps agents and workflows with the Claude Agent SDK.",
+  "type": "module",
+  "bin": {
+    "secops-agent": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "build": "bunup",
+    "postbuild": "chmod +x dist/cli.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "release": "bun run build && npm publish --provenance"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.177",
+    "citty": "^0.1.6",
+    "dotenv": "^16.4.7",
+    "picocolors": "^1.1.1",
+    "yaml": "^2.6.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^22.10.2",
+    "@vitest/coverage-v8": "^2.1.8",
+    "bunup": "^0.7.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,7 @@
+workflows:
+  threat-hunt:
+    description: Sequential triage, hunting, and L2 investigation workflow.
+    steps:
+      - l1-analyst
+      - threat-hunter
+      - l2-analyst
